@@ -1,0 +1,39 @@
+LUCARNE — INSTALLATION (2 minutes)
+==================================
+
+1. Glisse Lucarne sur le dossier Applications, à côté dans cette fenêtre.
+
+2. Ouvre Lucarne depuis ton dossier Applications.
+   macOS affiche « Lucarne n'a pas été ouvert » : c'est normal, l'app n'est pas
+   signée avec un compte développeur Apple payant. Clique sur « Terminé ».
+
+3. Ouvre Réglages Système › Confidentialité et sécurité.
+   Tout en bas, à côté de « Lucarne a été bloqué », clique sur « Ouvrir quand même »,
+   puis confirme avec ton mot de passe ou Touch ID.
+
+4. La fenêtre de bienvenue s'ouvre : active « Ouvrir au démarrage du Mac ».
+
+C'est tout ! Survole l'encoche, ou appuie sur Ctrl + ` pour ouvrir le terminal
+(sur un clavier français, ` est la touche à gauche de Entrée).
+Pour quitter : roue crantée ⚙︎ en haut à droite de l'encoche ouverte.
+
+
+Raccourci pour les devs
+-----------------------
+À la place des étapes 2 et 3, une commande dans le Terminal :
+
+    xattr -dr com.apple.quarantine /Applications/Lucarne.app
+
+
+Bon à savoir
+------------
+- Il faut macOS 14 (Sonoma) ou plus récent, Mac Apple silicon ou Intel.
+- Sans encoche, Lucarne s'affiche comme une petite pilule noire en haut de l'écran.
+- L'onglet Claude lit les journaux de Claude Code sur ton Mac (~/.claude). Seul
+  le chat envoie tes messages à Claude. Il faut Claude Code installé et connecté
+  (bouton « Se connecter » dans l'onglet Claude).
+- Ctrl + ` est pris par Lucarne partout : dans VS Code, il n'ouvrira plus le
+  terminal intégré.
+
+
+Page du projet et mises à jour : https://github.com/ruxdl/lucarne
