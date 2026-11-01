@@ -72,7 +72,7 @@ struct WelcomeView: View {
 
             VStack(alignment: .leading, spacing: 14) {
                 FeatureRow(symbol: "cursorarrow.motionlines", title: "Survole l'encoche",
-                           text: "Elle s'ouvre, puis se referme quand la souris s'en va.")
+                           text: "Elle s'ouvre toute seule. Sans encoche : clique sur l'icône dans la barre des menus.")
                 FeatureRow(symbol: "terminal", title: "Un terminal, partout",
                            text: "Ctrl + ` l'ouvre ou le ferme, depuis n'importe quelle app.")
                 FeatureRow(symbol: "server.rack", title: "Tes serveurs de dev",

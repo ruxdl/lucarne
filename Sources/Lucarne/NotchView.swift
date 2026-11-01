@@ -54,6 +54,36 @@ struct NotchRootView: View {
     }
 
     var body: some View {
+        if model.placement == .menuBar {
+            menuBarPanel
+        } else {
+            notchPanel
+        }
+    }
+
+    /// Barre des menus : un panneau arrondi classique, qui apparaît sous l'icône.
+    private var menuBarPanel: some View {
+        ZStack(alignment: .top) {
+            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                .fill(Color.black)
+                .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(.white.opacity(0.1)))
+                .shadow(color: .black.opacity(0.45), radius: 18, y: 8)
+            if model.isExpanded {
+                ExpandedView(model: model, usage: usage, servers: servers, loginItem: loginItem, chat: chat,
+                             terminal: terminal, onQuit: onQuit, onClaudeLogin: onClaudeLogin)
+                    .padding(.horizontal, 6)
+                    .padding(.top, 4)
+            }
+        }
+        .frame(width: model.expandedSize.width, height: model.expandedSize.height)
+        .opacity(model.isExpanded ? 1 : 0)
+        .scaleEffect(model.isExpanded ? 1 : 0.97, anchor: .top)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .animation(.spring(response: 0.3, dampingFraction: 0.85), value: model.isExpanded)
+        .preferredColorScheme(.dark)
+    }
+
+    private var notchPanel: some View {
         ZStack(alignment: .top) {
             NotchShape(topRadius: topRadius, bottomRadius: bottomRadius)
                 .fill(Color.black)
@@ -133,14 +163,20 @@ private struct ExpandedView: View {
                 TabButton(title: "Claude", symbol: "sparkle", isSelected: model.tab == .claude) {
                     model.tab = .claude
                     usage.refresh()
+                    usage.requestFreshPercent()
                     chat.refresh()
                 }
-                Spacer(minLength: model.notchSize.width + 8)
+                Spacer(minLength: model.placement == .notch ? model.notchSize.width + 8 : 12)
                 Text("⌃`")
                     .font(.system(size: 11, weight: .medium, design: .rounded))
                     .foregroundStyle(.white.opacity(0.4))
                     .help("Ctrl + ` ouvre et ferme le terminal")
                 Menu {
+                    Picker("Afficher Lucarne", selection: $model.placementSetting) {
+                        Text("Automatiquement (encoche si l'écran en a une)").tag(NotchModel.PlacementSetting.automatic)
+                        Text("Dans l'encoche").tag(NotchModel.PlacementSetting.notch)
+                        Text("Dans la barre des menus").tag(NotchModel.PlacementSetting.menuBar)
+                    }
                     Toggle("Ouvrir au démarrage du Mac", isOn: Binding(
                         get: { loginItem.isEnabled },
                         set: { loginItem.setEnabled($0) }
@@ -163,7 +199,7 @@ private struct ExpandedView: View {
                 .help("Réglages de Lucarne")
             }
             .padding(.horizontal, 14)
-            .frame(height: max(model.notchSize.height, 30))
+            .frame(height: model.placement == .notch ? max(model.notchSize.height, 30) : 34)
 
             Group {
                 switch model.tab {

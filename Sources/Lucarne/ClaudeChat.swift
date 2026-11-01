@@ -48,6 +48,8 @@ final class ClaudeChat: ObservableObject {
     @Published private(set) var messages: [ChatMessage] = []
     @Published private(set) var isRunning = false
     @Published private(set) var projects: [ClaudeProject] = []
+    /// Appelé quand une réponse renvoie l'heure officielle de réinitialisation.
+    var onRateLimit: ((ClaudeOfficialLimit) -> Void)?
 
     private var executable: String?
     private var sessionID: String?
@@ -222,6 +224,9 @@ final class ClaudeChat: ObservableObject {
                 default: break
                 }
             }
+
+        case "rate_limit_event":
+            if let limit = ClaudeLimitProbe.parse(event) { onRateLimit?(limit) }
 
         case "result":
             if let id = event["session_id"] as? String { sessionID = id }

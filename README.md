@@ -30,6 +30,8 @@ Survole l'encoche de ton MacBook : elle s'ouvre en un petit panneau avec trois o
 
 Encoche fermée, le pourcentage de ta fenêtre Claude reste affiché juste à côté.
 
+**Pas d'encoche, sur un écran externe ?** Lucarne se range dans la barre des menus, à côté du Wi-Fi : un clic sur son icône (avec le %) ouvre le même panneau. C'est automatique, et réglable dans ⚙︎ › Afficher Lucarne (automatiquement, dans l'encoche ou dans la barre des menus).
+
 <p align="center">
   <img src="docs/serveurs.png" width="820" alt="L'onglet Serveurs de Lucarne">
 </p>
@@ -57,6 +59,7 @@ Encoche fermée, le pourcentage de ta fenêtre Claude reste affiché juste à c�
 | Geste | Effet |
 |---|---|
 | Survoler l'encoche | Elle s'ouvre, puis se referme quand la souris s'en va |
+| Cliquer sur l'icône de la barre des menus | Ouvre ou ferme le panneau (mode barre des menus) |
 | <kbd>Ctrl</kbd> + <kbd>`</kbd> | Ouvre le terminal prêt à taper, ou le referme |
 | Cliquer dans le terminal ou le chat | Il garde le clavier, l'encoche reste ouverte |
 | Cliquer ailleurs | L'encoche se referme et rend le clavier à l'app d'avant |
@@ -82,9 +85,10 @@ Les messages du chat comptent dans tes limites Claude, comme le reste.
 
 ## Bon à savoir
 
-- **Sans encoche**, Lucarne s'affiche comme une petite pilule noire en haut de l'écran.
+- **Sans encoche**, Lucarne passe automatiquement dans la barre des menus (ou en petite pilule en haut de l'écran si tu choisis « Dans l'encoche »).
 - **Confidentialité** : pas de compte, pas de suivi, tout reste sur ton Mac. L'onglet Claude lit les journaux locaux de Claude Code (`~/.claude`). Seul le chat envoie tes messages à Claude, via Claude Code.
-- **Le % Claude est une estimation** : les journaux locaux donnent les tokens, pas le pourcentage officiel. Lucarne compare la fenêtre en cours à ta plus grosse fenêtre de 5 h des 30 derniers jours. Une fenêtre commence à l'heure pile qui précède ton premier message et dure 5 h.
+- **Le vrai % de ton abonnement** (session de 5 h et semaine) : Lucarne lance Claude Code en coulisse, lui pose une question minuscule à Haiku sans aucun outil, et lit les chiffres officiels que Claude Code transmet à sa barre d'état. Aucun identifiant n'est lu. Un relevé a lieu seulement quand une fenêtre est déjà ouverte (au plus toutes les 15 min, ou à l'ouverture de l'onglet Claude) ; entre deux relevés, le % avance avec tes tokens. Chaque relevé compte un tout petit peu dans tes limites.
+- **Pour ce vrai %**, lance `claude` une fois dans le Terminal (premier lancement de Claude Code : thème, connexion). Sans ça, Lucarne affiche une estimation (tes tokens comparés à ta plus grosse fenêtre de 5 h des 30 derniers jours) avec l'heure de réinitialisation officielle.
 - **Serveurs de dev** : ce sont les processus à toi qui écoutent sur un port et ont été lancés depuis un dossier de ton compte (pas les apps). PostgreSQL, Redis, MongoDB, MySQL, Docker et Ollama sont toujours affichés.
 - **VS Code** : <kbd>Ctrl</kbd> + <kbd>`</kbd> est pris par Lucarne partout, il n'ouvrira plus le terminal intégré de VS Code.
 - **Désinstaller** : ⚙︎ › Quitter Lucarne, puis mets l'app à la corbeille. Si elle apparaît encore dans Réglages Système › Général › Ouverture, retire-la avec −.

@@ -8,7 +8,7 @@ cd "$(dirname "$0")/.."
 
 NAME="Lucarne"
 BUNDLE_ID="com.ruxdl.lucarne"
-VERSION="1.0"
+VERSION="1.1"
 CONFIG="${CONFIG:-release}"
 
 if [[ "${UNIVERSAL:-0}" == "1" ]]; then

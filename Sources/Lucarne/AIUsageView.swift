@@ -28,12 +28,17 @@ private struct UsageColumn: View {
                 Ring(progress: claude.blockPercent ?? 0, color: .claude,
                      label: claude.blockPercent.map { "\(Int(($0 * 100).rounded())) %" } ?? "0 %",
                      caption: "5 h", size: 66, lineWidth: 6)
-                    .help("Estimation : la fenêtre en cours comparée à ta plus grosse fenêtre de 5 h des 30 derniers jours (\(Format.tokens(claude.referenceTokens))).")
+                    .help(claude.officialPercent != nil
+                          ? "Vrai % de ton abonnement, relevé auprès de Claude Code puis ajusté avec les tokens consommés depuis."
+                          : "Estimation : la fenêtre en cours comparée à ta plus grosse fenêtre de 5 h des 30 derniers jours (\(Format.tokens(claude.referenceTokens))).")
                 VStack(alignment: .leading, spacing: 2) {
                     if let block = claude.activeBlock {
-                        Text("Réinitialisation")
+                        Text(claude.isOfficialWindow ? "Réinitialisation · officielle" : "Réinitialisation · estimée")
                             .font(.system(size: 10.5))
                             .foregroundStyle(.white.opacity(0.55))
+                            .help(claude.isOfficialWindow
+                                  ? "Heure renvoyée par Claude lui-même."
+                                  : "Calculée depuis tes journaux ; elle devient officielle dès la prochaine réponse de Claude.")
                         Text(Format.clock(block.end))
                             .font(.system(size: 20, weight: .bold, design: .rounded))
                             .monospacedDigit()
@@ -49,6 +54,30 @@ private struct UsageColumn: View {
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
+            }
+
+            if claude.activeBlock != nil {
+                Group {
+                    if let measured = claude.percentMeasuredAt {
+                        Label("% officiel · relevé \(Format.relative(measured))", systemImage: "checkmark.seal.fill")
+                            .foregroundStyle(Color.green.opacity(0.85))
+                    } else if usage.needsClaudeSetup {
+                        Label("% estimé · lance « claude » une fois dans le Terminal pour le vrai %", systemImage: "info.circle")
+                            .foregroundStyle(.white.opacity(0.5))
+                    } else {
+                        Label("% estimé · relevé du vrai % en cours…", systemImage: "hourglass")
+                            .foregroundStyle(.white.opacity(0.5))
+                    }
+                }
+                .font(.system(size: 10.5))
+                .fixedSize(horizontal: false, vertical: true)
+            }
+
+            if claude.isNearLimit {
+                Label(claude.limitStatus == "rejected" ? "Limite atteinte" : "Limite bientôt atteinte",
+                      systemImage: "exclamationmark.triangle.fill")
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(.orange)
             }
 
             if let block = claude.activeBlock {
@@ -68,7 +97,11 @@ private struct UsageColumn: View {
                 }
                 GridRow {
                     StatTile(label: "Aujourd'hui", value: Format.tokens(claude.todayTokens))
-                    StatTile(label: "7 jours", value: Format.tokens(claude.weekTokens))
+                    if let week = claude.weekPercent {
+                        StatTile(label: "Semaine (officiel)", value: "\(Int(week.rounded())) %")
+                    } else {
+                        StatTile(label: "7 jours", value: Format.tokens(claude.weekTokens))
+                    }
                 }
             }
 
